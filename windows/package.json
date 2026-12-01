@@ -1,0 +1,77 @@
+{
+  "name": "token-float-windows",
+  "productName": "Token 悬浮球",
+  "version": "0.8.0",
+  "description": "查看 ChatGPT、Claude Code 和 Antigravity 的输出速率与 Token 用量（Windows / Electron 版）",
+  "author": "mds-AI007",
+  "homepage": "https://github.com/mds-AI007/token-float#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mds-AI007/token-float.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mds-AI007/token-float/issues"
+  },
+  "keywords": [
+    "electron",
+    "windows",
+    "token",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "usage-meter"
+  ],
+  "private": true,
+  "main": "src/main/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "electron .",
+    "check": "node src/check.js",
+    "check:history": "node src/check.js --history",
+    "icons": "node tools/make-icons.js",
+    "dist": "electron-builder"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.tokenfloat.windows",
+    "productName": "Token 悬浮球",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json",
+      {
+        "from": "..",
+        "to": ".",
+        "filter": [
+          "LICENSE"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "token-float-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Token 悬浮球",
+      "artifactName": "token-float-${version}-setup.exe"
+    },
+    "publish": null
+  }
+}

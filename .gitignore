@@ -1,0 +1,14 @@
+# Windows (Electron)
+windows/node_modules/
+windows/dist/
+debug-*.png
+*.log
+*.tmp
+
+# macOS (Swift)
+macos/build/
+macos/token-float-build.*/
+.DS_Store
+
+# Local tooling
+.claude/

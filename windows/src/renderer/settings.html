@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+  <title>Token 悬浮球设置</title>
+  <link rel="stylesheet" href="settings.css" />
+  <link rel="preload" as="image" href="../../assets/icon-256.png" />
+</head>
+<body>
+  <div id="app">
+    <aside>
+      <div class="side-header drag">
+        <img class="app-icon" src="../../assets/icon-32.png" alt="" />
+        <span data-i18n="app.name">Token 悬浮球</span>
+      </div>
+      <div class="side-label" data-i18n="nav.settings">设置</div>
+      <nav>
+        <button class="nav-item" data-page="general"><span class="nav-icon">≡</span><span data-i18n="nav.general">常规</span></button>
+        <button class="nav-item" data-page="sources"><span class="nav-icon">▤</span><span data-i18n="nav.sources">数据来源</span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◧</span><span data-i18n="nav.history">用量统计</span></button>
+        <button class="nav-item" data-page="about"><span class="nav-icon">i</span><span data-i18n="nav.about">关于</span></button>
+      </nav>
+    </aside>
+    <div class="main-col">
+      <div class="titlebar drag"></div>
+      <main id="content"></main>
+    </div>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>

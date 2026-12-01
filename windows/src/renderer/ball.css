@@ -1,0 +1,232 @@
+/* Floating ball styles: the window is always transparent; surfaces are
+   painted in CSS so the silhouette is never a bare rectangle. */
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+html, body { background: transparent; overflow: hidden; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+.hidden { display: none !important; }
+
+/* Collapsed ball: translucent rounded-rect card floating over the desktop */
+#compact {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 5px 4px 3px;
+  background: rgba(28, 32, 40, 0.76);
+  border-radius: 16px;
+  border: 1px solid rgba(208, 228, 244, 0.2);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+#cat { width: 38px; height: 27px; flex: none; }
+#compact.no-cat #cat { display: none; }
+
+/* 透明背景 on: drop the card entirely — only the cat and the rate float. */
+html.transparent #compact {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.transparent #compact-value,
+html.transparent .compact-unit {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.compact-rate {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#compact-value { font-size: 13px; font-weight: 600; color: #fff; }
+.compact-unit { font-size: 9px; color: rgba(255, 255, 255, 0.62); }
+
+/* Expanded panel */
+#detail {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 13px 10px;
+  background: linear-gradient(150deg, rgba(46, 52, 63, 0.97), rgba(30, 33, 40, 0.97) 58%);
+  border-radius: 17px;
+  border: 1px solid rgba(208, 228, 244, 0.2);
+  box-shadow: inset 0 1px 0 rgba(225, 239, 250, 0.07), 0 4px 18px rgba(0, 0, 0, 0.5);
+  cursor: default;
+}
+#drag-strip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  cursor: grab;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+}
+.badge {
+  width: 34px;
+  height: 34px;
+  display: block;
+  object-fit: contain;
+  flex: none;
+}
+.titles { flex: 1; min-width: 0; }
+.title { font-size: 14px; font-weight: 600; color: #fff; }
+.subtitle { font-size: 9px; color: rgba(255, 255, 255, 0.55); margin-top: 1px; }
+header button {
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1;
+  flex: none;
+}
+header button:hover { background: rgba(255, 255, 255, 0.15); }
+#collapse-btn { width: 22px; }
+#quit-btn { padding: 0 8px; font-size: 10px; }
+
+section.summary, section.daily { flex: none; margin-top: 12px; }
+.label { font-size: 10px; color: rgba(255, 255, 255, 0.55); }
+.summary-top { display: flex; flex-direction: column; gap: 3px; }
+.rate-line { display: flex; align-items: baseline; gap: 4px; }
+#total-rate {
+  font-size: 25px;
+  font-weight: 600;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.unit { font-size: 9px; color: rgba(255, 255, 255, 0.55); }
+.summary-head { display: flex; align-items: baseline; gap: 6px; }
+.activity { margin-left: auto; font-size: 10px; color: rgba(255, 255, 255, 0.55); white-space: nowrap; }
+.summary-stats { margin-left: auto; display: flex; align-items: baseline; gap: 10px; }
+.avg-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+  cursor: default;
+}
+.avg-stat .label { margin-right: 2px; }
+.avg-value { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.9); font-variant-numeric: tabular-nums; }
+
+.provider-cards { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.provider-card {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 9px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+.provider-card .dot { width: 6px; height: 6px; border-radius: 3px; flex: none; }
+.provider-card .name { font-size: 10px; color: rgba(255, 255, 255, 0.75); white-space: nowrap; }
+.provider-card .rate { margin-left: auto; font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.provider-card .rate .unit { margin-left: 2px; }
+
+.daily-line { display: flex; align-items: baseline; gap: 4px; margin-top: 3px; }
+#daily-value { font-size: 14px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.hint { font-size: 9px; color: rgba(255, 255, 255, 0.4); margin-top: 2px; }
+
+.rows {
+  flex: 1;
+  overflow-y: auto;
+  margin: 10px -4px 0;
+  padding: 0 4px;
+}
+.rows::-webkit-scrollbar { width: 3px; }
+.rows::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.28); border-radius: 2px; }
+.rows::-webkit-scrollbar-track { background: transparent; }
+
+.provider-section { margin-bottom: 12px; }
+.provider-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2px 0 6px;
+}
+.provider-header .dot { width: 6px; height: 6px; border-radius: 3px; }
+.provider-header .avg {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: default;
+}
+.provider-header .today { margin-left: auto; font-weight: 400; color: rgba(255, 255, 255, 0.55); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 9px;
+  padding: 8px 9px;
+  margin-bottom: 6px;
+  min-height: 44px;
+}
+.row .dot { width: 6px; height: 6px; border-radius: 3px; flex: none; }
+.row .body { flex: 1; min-width: 0; }
+.row .name {
+  font-size: 11px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row .meta {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row .rate-block { text-align: right; flex: none; }
+.row .rate-sub { font-size: 9px; color: rgba(255, 255, 255, 0.5); margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .rate-value { font-size: 12px; font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.row .rate-value .unit { margin-left: 2px; }
+.row .avg-prefix { font-size: 9px; color: rgba(255, 255, 255, 0.55); margin-right: 3px; }
+
+.empty-state {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+  padding: 10px 0 4px;
+}
+
+footer {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex: none;
+}
+footer button {
+  flex: 1;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 10px;
+  padding: 5px 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+footer button:hover { background: rgba(255, 255, 255, 0.14); }

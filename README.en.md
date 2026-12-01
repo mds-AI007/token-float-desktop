@@ -1,0 +1,67 @@
+# Token Float
+
+[简体中文](README.md) · English
+
+A desktop widget that shows the live **output speed (tokens/s)** and **token usage** of AI coding assistants. Available for **Windows** and **macOS**, with a **Chinese / English** UI.
+
+| | Windows | macOS |
+|---|---|---|
+| Built with | Electron | Native Swift / SwiftUI |
+| Sources | ChatGPT (Codex), Claude Code, Antigravity | Codex, Claude Code, Antigravity |
+| Shows in | Floating ball / system tray | Floating ball / menu bar |
+| Requires | Windows 10 / 11 (x64) | macOS 13+ (Apple silicon) |
+| Source | [`windows/`](windows/) | [`macos/`](macos/) |
+
+## Features
+
+- **Floating ball**: always on top and shows the combined output speed. An optional running cat speeds up with the rate.
+- **Expanded panel**: live speed and today's token total for each source, plus a list of conversations. The Windows version also shows today's average speed and time to first token (TTFT).
+- **Antigravity statistics**: reads the usage metadata from the local conversation databases and counts input, output, cache-read and cache-write tokens; speed is estimated from the output size and duration of each request. Both versions support it.
+- **Usage statistics**: a token activity heatmap (daily / weekly / cumulative) with a per-source filter.
+- **Local ledger**: usage history lives in a local SQLite database and survives deletion of the original logs.
+- **Bilingual**: choose System, 中文 or English in Settings → General → 语言 / Language. The change applies immediately.
+
+## Download
+
+Get the latest version from [Releases](https://github.com/mds-AI007/token-float/releases):
+
+| File | Description |
+|---|---|
+| `token-float-<version>-setup.exe` | Windows installer. No admin rights needed. |
+| `token-float-<version>-portable.exe` | Windows portable build, a single file. |
+| `token-float-<version>-macos-arm64.zip` | macOS app. Unzip and move "Token 悬浮球.app" to Applications. |
+
+The builds are **not code-signed**:
+
+- **Windows**: if SmartScreen warns you, click "More info → Run anyway".
+- **macOS**: if the first launch is blocked, right-click the app in Finder and choose Open, or run `xattr -dr com.apple.quarantine "/Applications/Token 悬浮球.app"`.
+
+You can also build from source: see [windows/README.md](windows/README.md) and [macos/README.md](macos/README.md).
+
+## Data sources
+
+| Source | Windows default | macOS default |
+|---|---|---|
+| Codex / ChatGPT | `%USERPROFILE%\.codex\sessions` | `~/.codex/sessions` |
+| Claude Code | `%USERPROFILE%\.claude\projects` | `~/.claude/projects` |
+| Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | `~/.gemini/antigravity/conversations` |
+
+Each source can be turned off or pointed at a custom folder in Settings → Data Sources.
+
+## Privacy
+
+- **Local, read-only**: the app only reads the logs and databases these tools write on your machine. It never modifies them and sends no telemetry.
+- **Minimal storage**: the ledger keeps daily totals and hashed dedup keys only. No conversation text, titles or paths are stored.
+- **Network**: the Windows version makes no network requests. The macOS version periodically asks the GitHub API whether this repository has a newer release (no login, no personal data).
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security issues privately as described in [SECURITY.md](SECURITY.md).
+
+## Acknowledgements
+
+Both versions build on [sixiaohanle/token-float](https://github.com/sixiaohanle/token-float): the parsing algorithms and the cat animation assets come from that project.
+
+## License
+
+[MIT](LICENSE). The original author's copyright notice is kept in the license file.
