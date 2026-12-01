@@ -53,7 +53,7 @@ Each source can be turned off or pointed at a custom folder in Settings → Data
 GitHub computes a SHA-256 digest for every release file and shows it next to the file name on the Release page. To check that a file was not tampered with, compute it yourself and compare:
 
 ```powershell
-Get-FileHash .	oken-float-0.8.0-setup.exe -Algorithm SHA256
+Get-FileHash .\token-float-0.8.0-setup.exe -Algorithm SHA256
 ```
 
 ```sh

@@ -53,7 +53,7 @@
 GitHub 会自动为每个发布文件计算 SHA-256 值，显示在 Release 页面文件名右侧。想确认文件没被篡改，可以自己算一遍再对比：
 
 ```powershell
-Get-FileHash .	oken-float-0.8.0-setup.exe -Algorithm SHA256
+Get-FileHash .\token-float-0.8.0-setup.exe -Algorithm SHA256
 ```
 
 ```sh
