@@ -166,7 +166,7 @@ final class MeterApplication: NSObject, NSApplicationDelegate {
     private let preferences = MeterPreferences()
     private let ledger = LocalUsageLedger()
     private lazy var history = UsageHistory(ledger: ledger)
-    private let updates = GitHubUpdateChecker(owner: "mds-AI007", repository: "token-float")
+    private let updates = GitHubUpdateChecker(owner: "mds-AI007", repository: "token-float-desktop")
     private var updateTask: Task<Void, Never>?
     private var updateObservation: AnyCancellable?
     private lazy var floating = TokenFloatController(

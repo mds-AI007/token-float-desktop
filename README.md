@@ -23,7 +23,7 @@
 
 ## 下载
 
-从 [Releases](https://github.com/mds-AI007/token-float/releases) 下载最新版本：
+从 [Releases](https://github.com/mds-AI007/token-float-desktop/releases) 下载最新版本：
 
 | 文件 | 说明 |
 |---|---|

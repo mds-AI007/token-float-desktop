@@ -23,7 +23,7 @@ A desktop widget that shows the live **output speed (tokens/s)** and **token usa
 
 ## Download
 
-Get the latest version from [Releases](https://github.com/mds-AI007/token-float/releases):
+Get the latest version from [Releases](https://github.com/mds-AI007/token-float-desktop/releases):
 
 | File | Description |
 |---|---|

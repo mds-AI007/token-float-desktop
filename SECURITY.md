@@ -8,7 +8,7 @@
 
 **请不要在公开 Issue 中报告安全漏洞。**
 
-请通过 GitHub 的[私密漏洞报告](https://github.com/mds-AI007/token-float/security/advisories/new)提交，并尽量包含：
+请通过 GitHub 的[私密漏洞报告](https://github.com/mds-AI007/token-float-desktop/security/advisories/new)提交，并尽量包含：
 
 - 平台（Windows / macOS）、应用版本和系统版本
 - 复现步骤或概念验证
@@ -25,4 +25,4 @@
 
 ---
 
-**Please do not report security vulnerabilities in public issues.** Use GitHub's [private vulnerability reporting](https://github.com/mds-AI007/token-float/security/advisories/new) instead. Only the latest release receives security fixes.
+**Please do not report security vulnerabilities in public issues.** Use GitHub's [private vulnerability reporting](https://github.com/mds-AI007/token-float-desktop/security/advisories/new) instead. Only the latest release receives security fixes.

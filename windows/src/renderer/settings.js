@@ -1,7 +1,7 @@
 'use strict';
 // Settings renderer: 常规 / 数据来源 / 用量统计 / 关于 pages.
 
-const REPO_SLUG = 'mds-AI007/token-float';
+const REPO_SLUG = 'mds-AI007/token-float-desktop';
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
 
 let state = null;

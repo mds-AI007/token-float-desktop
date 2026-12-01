@@ -4,13 +4,13 @@
   "version": "0.8.0",
   "description": "查看 ChatGPT、Claude Code 和 Antigravity 的输出速率与 Token 用量（Windows / Electron 版）",
   "author": "mds-AI007",
-  "homepage": "https://github.com/mds-AI007/token-float#readme",
+  "homepage": "https://github.com/mds-AI007/token-float-desktop#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mds-AI007/token-float.git"
+    "url": "git+https://github.com/mds-AI007/token-float-desktop.git"
   },
   "bugs": {
-    "url": "https://github.com/mds-AI007/token-float/issues"
+    "url": "https://github.com/mds-AI007/token-float-desktop/issues"
   },
   "keywords": [
     "electron",
