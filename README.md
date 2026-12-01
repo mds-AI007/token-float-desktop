@@ -48,15 +48,36 @@
 
 每个来源都可以在「设置 → 数据来源」中关闭，或改用自定义目录。
 
+### 校验下载文件（可选）
+
+GitHub 会自动为每个发布文件计算 SHA-256 值，显示在 Release 页面文件名右侧。想确认文件没被篡改，可以自己算一遍再对比：
+
+```powershell
+Get-FileHash .	oken-float-0.8.0-setup.exe -Algorithm SHA256
+```
+
+```sh
+shasum -a 256 token-float-0.8.0-macos-arm64.zip
+```
+
 ## 隐私
 
 - **只读本机数据**：只读取上述工具在本机写下的日志和数据库，从不修改它们，也不上报任何数据。
 - **最少存储**：用量账本只保存每日汇总和用于去重的哈希值，不保存对话内容、标题和文件路径。
 - **网络访问**：Windows 版完全不联网。macOS 版会定期请求 GitHub API，检查本仓库是否有新版本（不需要登录，不发送个人数据）。
 
+## 声明
+
+- **非官方项目**：本项目是独立的开源工具，与 OpenAI、Anthropic、Google 及其产品（ChatGPT、Codex、Claude、Claude Code、Gemini、Antigravity）**没有任何关联、授权或背书**。这些名称和商标归各自所有者所有，这里仅用于说明本工具读取哪些来源。
+- **统计仅供参考**：Token 数和速率是根据本机日志推算的估计值，可能与服务商的实际计量和账单不一致，**不能作为计费、对账或限额依据**。
+- **依赖第三方的数据格式**：各工具的日志和数据库格式没有公开保证，它们更新后本工具可能暂时无法读取。
+- **无担保**：按 [MIT 许可](LICENSE)「按现状」提供，不附带任何形式的担保；使用风险由使用者自行承担。
+- **安装包未签名**：见上文「下载」。
+- **第三方组件**：见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
 ## 参与贡献
 
-欢迎提交 Issue 和 Pull Request，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
+欢迎提交 Issue 和 Pull Request，请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，并遵守[行为准则](CODE_OF_CONDUCT.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
 
 ## 致谢
 

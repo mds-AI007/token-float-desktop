@@ -48,15 +48,36 @@ You can also build from source: see [windows/README.md](windows/README.md) and [
 
 Each source can be turned off or pointed at a custom folder in Settings → Data Sources.
 
+### Verify your download (optional)
+
+GitHub computes a SHA-256 digest for every release file and shows it next to the file name on the Release page. To check that a file was not tampered with, compute it yourself and compare:
+
+```powershell
+Get-FileHash .	oken-float-0.8.0-setup.exe -Algorithm SHA256
+```
+
+```sh
+shasum -a 256 token-float-0.8.0-macos-arm64.zip
+```
+
 ## Privacy
 
 - **Local, read-only**: the app only reads the logs and databases these tools write on your machine. It never modifies them and sends no telemetry.
 - **Minimal storage**: the ledger keeps daily totals and hashed dedup keys only. No conversation text, titles or paths are stored.
 - **Network**: the Windows version makes no network requests. The macOS version periodically asks the GitHub API whether this repository has a newer release (no login, no personal data).
 
+## Disclaimer
+
+- **Unofficial**: this is an independent open-source tool. It is **not affiliated with, authorized by or endorsed by** OpenAI, Anthropic or Google, or their products (ChatGPT, Codex, Claude, Claude Code, Gemini, Antigravity). These names and trademarks belong to their owners and are used only to say which sources the tool reads.
+- **Estimates only**: token counts and speeds are estimated from local logs. They may differ from the provider's real metering and billing and **must not be used for billing, reconciliation or quota decisions**.
+- **Third-party data formats**: the log and database formats of those tools are not guaranteed to be stable; an update may break reading until this tool is updated.
+- **No warranty**: provided "as is" under the [MIT License](LICENSE), without warranty of any kind. Use at your own risk.
+- **Unsigned builds**: see "Download" above.
+- **Third-party components**: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Contributing
 
-Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security issues privately as described in [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md) first, and report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## Acknowledgements
 
