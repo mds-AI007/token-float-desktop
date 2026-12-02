@@ -39,7 +39,7 @@ jobs:
           cache-dependency-path: windows/package-lock.json
       - run: npm ci
       - run: npm run dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: |
@@ -61,7 +61,7 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           ditto -c -k --keepParent "macos/build/Token 悬浮球.app" "token-float-${version}-macos-universal.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: token-float-*-macos-universal.zip
