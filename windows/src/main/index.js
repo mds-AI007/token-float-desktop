@@ -17,6 +17,7 @@ const { SourceMonitor } = require('./source-monitor');
 const { SpeedStats } = require('./speed-stats');
 const { FloatWindows } = require('./windows');
 const { TrayMeter } = require('./tray');
+const wsl = require('./wsl');
 const { dayKey, formatRate, formatLatency } = require('../shared/util');
 const i18n = require('../shared/i18n');
 
@@ -39,6 +40,8 @@ class MeterApplication {
     this.daily = new Map();      // provider -> {total, complete} | null
     // provider -> { key, params } (an i18n descriptor, translated on display)
     this.status = Object.fromEntries(PROVIDERS.map((provider) => [provider, { key: 'status.scanning' }]));
+    this.wslDistros = [];        // WSL distributions, listed once at launch
+    this.wslCandidates = {};     // provider -> data folders found by the last WSL search
   }
 
   // Resolved UI language: 'zh' or 'en'.
@@ -84,6 +87,10 @@ class MeterApplication {
       this.publish();
     });
     this.setupIpc();
+    wsl.listWslDistros().then((distros) => {
+      this.wslDistros = distros;
+      if (distros.length > 0) this.windows.broadcast('settings:state-changed', {});
+    });
     if (process.env.TOKEN_FLOAT_DEBUG) {
       setTimeout(async () => {
         const win = this.windows.floating;
@@ -437,14 +444,7 @@ class MeterApplication {
       if (result.canceled || result.filePaths.length === 0) return { ok: false };
       const chosen = result.filePaths[0];
       const home = folders.includes(path.basename(chosen)) ? path.dirname(chosen) : chosen;
-      const valid = folders.some((folder) => {
-        try {
-          return require('fs').statSync(path.join(home, folder)).isDirectory();
-        } catch {
-          return false;
-        }
-      });
-      if (!valid) {
+      if (!hasData(home, provider)) {
         dialog.showMessageBox(this.windows.settingsWindow, {
           type: 'warning',
           message: this.t('dialog.notFound', { provider: providerTitle }),
@@ -479,6 +479,13 @@ class MeterApplication {
       status: Object.fromEntries(PROVIDERS.map((provider) => [provider, this.statusText(provider)])),
       homes: Object.fromEntries(PROVIDERS.map((provider) => [provider,
         this.settings.enabled(provider) ? this.resolveHome(provider) : null])),
+      // Whether the resolved folder holds this provider's data; the settings
+      // page explains what to pick when it does not.
+      found: Object.fromEntries(PROVIDERS.map((provider) => [provider,
+        this.settings.enabled(provider) ? hasData(this.resolveHome(provider), provider) : null])),
+      folders: PROVIDER_FOLDERS,
+      wslAvailable: this.wslDistros.length > 0,
+      wslCandidates: this.wslCandidates,
       loginEnabled: this.loginEnabled(),
       version: app.getVersion(),
       ledgerAvailable: this.ledger.isAvailable,
@@ -504,6 +511,26 @@ class MeterApplication {
       return this.settingsState();
     });
     ipcMain.handle('settings:choose-dir', (_event, provider) => this.chooseSourceDir(provider));
+    // Searches every WSL distribution for this provider's data (this boots
+    // their VMs, so it only runs on request).
+    ipcMain.handle('settings:find-wsl', async (_event, provider) => {
+      if (!PROVIDERS.includes(provider)) return this.settingsState();
+      this.wslCandidates[provider] = await wsl.findWslHomes(
+        provider, this.wslDistros, PROVIDER_FOLDERS[provider],
+      );
+      return this.settingsState();
+    });
+    // Only a folder returned by the last search can be applied, so the
+    // renderer still cannot point a source at an arbitrary path.
+    ipcMain.handle('settings:use-wsl', (_event, provider, index) => {
+      const home = PROVIDERS.includes(provider) ? this.wslCandidates[provider]?.[index] : undefined;
+      if (typeof home === 'string' && hasData(home, provider)) {
+        this.settings.setHome(home, provider);
+        delete this.wslCandidates[provider];
+        this.reconcileSources();
+      }
+      return this.settingsState();
+    });
     ipcMain.handle('settings:reset-dir', (_event, provider) => {
       this.settings.clearHome(provider);
       this.reconcileSources();
@@ -531,6 +558,18 @@ class MeterApplication {
       if (typeof url === 'string' && /^https?:\/\//.test(url)) shell.openExternal(url);
     });
   }
+}
+
+// True when `home` contains one of the provider's data folders
+// (e.g. sessions/ for Codex).
+function hasData(home, provider) {
+  return (PROVIDER_FOLDERS[provider] ?? []).some((folder) => {
+    try {
+      return require('fs').statSync(path.join(home, folder)).isDirectory();
+    } catch {
+      return false;
+    }
+  });
 }
 
 // Renderer patches are untrusted: keep only known keys with valid values, so

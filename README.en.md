@@ -60,7 +60,12 @@ You can also build from source: see [windows/README.md](windows/README.md) and [
 | Claude Code | `%USERPROFILE%\.claude\projects` | `~/.claude/projects` |
 | Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | `~/.gemini/antigravity/conversations` |
 
-Each source can be turned off or pointed at a custom folder in Settings → Data Sources.
+The app locates data through **the current user's home folder**, not through where the tools are installed, so any user name or install location is detected automatically. Codex and Claude Code also honour the `CODEX_HOME` and `CLAUDE_CONFIG_DIR` environment variables (restart the app after changing them).
+
+Each source can be turned off or pointed at a custom folder in Settings → Data Sources:
+
+- **No data found**: the source shows that its default folder has no data and which folder to pick (for example the one containing `sessions` for Codex).
+- **Tools running in WSL (Windows)**: when WSL is installed, click "Search WSL" to search the home folders of every distribution, then click "Use" on a result. The search starts WSL, so it only runs when you click.
 
 ### Verify your download (optional)
 

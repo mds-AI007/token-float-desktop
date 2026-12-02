@@ -324,3 +324,9 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 8px 24px 18px; scr
 .link-row { display: flex; align-items: center; padding: 10px 13px; }
 .link-row a { color: #0a84ff; text-decoration: none; font-size: 11.5px; margin: 0 4px 0 6px; }
 .card-row + .link-row, .link-row + .link-row { border-top: 1px solid var(--border); }
+
+/* Data source not found: explain what folder to pick. */
+.card-row.notice { font-size: 11px; line-height: 1.5; color: #b45309; }
+@media (prefers-color-scheme: dark) {
+  .card-row.notice { color: #fbbf24; }
+}

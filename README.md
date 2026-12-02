@@ -60,7 +60,12 @@
 | Claude Code | `%USERPROFILE%\.claude\projects` | `~/.claude/projects` |
 | Antigravity | `%USERPROFILE%\.gemini\antigravity\conversations` | `~/.gemini/antigravity/conversations` |
 
-每个来源都可以在「设置 → 数据来源」中关闭，或改用自定义目录。
+应用按**当前用户的用户目录**定位数据，和这些工具安装在哪个盘、哪个文件夹无关，所以不同用户名、不同安装位置都能自动识别。Codex 和 Claude Code 也会读取环境变量 `CODEX_HOME`、`CLAUDE_CONFIG_DIR`（修改后需重启应用）。
+
+每个来源都可以在「设置 → 数据来源」中关闭，或改用自定义目录：
+
+- **找不到数据时**：该来源下会提示默认位置里没有数据，并说明应该选择包含哪个文件夹的目录（如 Codex 的 `sessions`）。
+- **工具装在 WSL 里（Windows）**：检测到本机装有 WSL 时，可以点「在 WSL 中查找」，应用会搜索各个发行版的用户目录，找到后点「使用」即可。查找会启动 WSL，所以只在你点击时进行。
 
 ### 校验下载文件（可选）
 

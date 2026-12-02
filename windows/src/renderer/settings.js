@@ -196,7 +196,39 @@ function renderSources() {
     });
     pathRow.appendChild(choose);
     card.appendChild(pathRow);
+    if (state.values.enabled[provider] === true) appendSourceHelp(card, provider, meta);
     contentEl.appendChild(card);
+  }
+}
+
+// "Not found" explanation and the WSL search for one data source.
+function appendSourceHelp(card, provider, meta) {
+  const folders = (state.folders?.[provider] ?? []).join(lang() === 'en' ? '" or "' : '」或「');
+  if (state.found?.[provider] === false) {
+    const missing = el('div', 'card-row notice', t('sources.missing', { provider: meta.title, folders }));
+    card.appendChild(missing);
+  }
+  if (!state.wslAvailable) return;
+  const row = el('div', 'card-row');
+  const candidates = state.wslCandidates?.[provider];
+  const info = el('div', 'grow status-text', candidates == null ? t('sources.wslHint')
+    : candidates.length === 0 ? t('sources.wslNone', { provider: meta.title }) : t('sources.wslFound'));
+  const find = el('button', 'btn', t('sources.wslFind'));
+  find.addEventListener('click', async () => {
+    find.disabled = true;
+    find.textContent = t('sources.wslSearching');
+    setState(await window.api.findWsl(provider));
+  });
+  row.append(info, find);
+  card.appendChild(row);
+  for (const [index, home] of (candidates ?? []).entries()) {
+    const item = el('div', 'card-row');
+    const text = el('div', 'grow path-text mono', home);
+    text.title = home;
+    const use = el('button', 'btn', t('sources.wslUse'));
+    use.addEventListener('click', async () => setState(await window.api.useWsl(provider, index)));
+    item.append(text, use);
+    card.appendChild(item);
   }
 }
 

@@ -12,6 +12,8 @@ contextBridge.exposeInMainWorld('api', {
   patchSettings: (patch) => ipcRenderer.invoke('settings:patch', patch),
   chooseDir: (provider) => ipcRenderer.invoke('settings:choose-dir', provider),
   resetDir: (provider) => ipcRenderer.invoke('settings:reset-dir', provider),
+  findWsl: (provider) => ipcRenderer.invoke('settings:find-wsl', provider),
+  useWsl: (provider, index) => ipcRenderer.invoke('settings:use-wsl', provider, index),
   rescan: () => ipcRenderer.invoke('settings:rescan'),
   getUsage: (provider) => ipcRenderer.invoke('settings:usage', provider ?? null),
   toggleLogin: () => ipcRenderer.invoke('settings:toggle-login'),

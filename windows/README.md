@@ -44,6 +44,7 @@ node tools/verify-cat.js
 - 首次启动会在后台补录本机已有的历史日志，进度显示在「用量统计」页。
 - 数据目录：`%APPDATA%\Token 悬浮球\`，包括 `settings.json`、`usage.db` 和 `speed-stats.json`。退出应用后删除该目录即可重置。
 - 环境变量 `CODEX_HOME`、`CLAUDE_CONFIG_DIR` 可覆盖 Codex 和 Claude Code 的默认目录；Claude 桌面版在 `%LOCALAPPDATA%` 下的本地会话也会自动读取。
+- 工具装在 WSL 里时，在「数据来源」中点「在 WSL 中查找」（逻辑见 `src/main/wsl.js`，测试为 `tools/verify-wsl.js`）。
 - 设置 `TOKEN_FLOAT_DEBUG=1` 后启动会输出窗口几何和渲染诊断日志。
 
 ## 多语言

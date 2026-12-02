@@ -35,6 +35,7 @@ macos/     macOS 版（Swift / SwiftUI），说明见 macos/README.md
    node tools/verify-speed-stats.js
    node tools/verify-codex-rate.js
    node tools/verify-cat.js
+   node tools/verify-wsl.js
    ```
 
    **macOS**：

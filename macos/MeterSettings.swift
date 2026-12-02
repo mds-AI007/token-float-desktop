@@ -515,9 +515,38 @@ struct MeterSettingsView: View {
                     .controlSize(.small)
             }
             .frame(minHeight: 46)
+            if preferences.enabled.contains(provider), !hasData(provider) {
+                Rectangle().fill(separator).frame(height: 1)
+                Text(missingHint(provider))
+                    .font(.system(size: 11))
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 10)
+            }
         }
         .padding(.horizontal, 15)
         .background(cardBackground)
+    }
+
+    /// True when the selected folder contains one of the provider's data
+    /// folders (sessions/, projects/ or conversations/).
+    private func hasData(_ provider: MeterProvider) -> Bool {
+        let home = preferences.home(for: provider)
+        return provider.historyFolders.contains { folder in
+            var isDirectory: ObjCBool = false
+            let path = home.appendingPathComponent(folder, isDirectory: true).path
+            return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
+        }
+    }
+
+    private func missingHint(_ provider: MeterProvider) -> String {
+        let chinese = provider.historyFolders.joined(separator: "」或「")
+        let english = provider.historyFolders.joined(separator: "\" or \"")
+        return tr(
+            "在这个位置没有找到 \(provider.title) 的数据。如果数据放在别处，请点「选择目录」，选择包含「\(chinese)」的目录。",
+            "No \(provider.title) data found here. If it is stored elsewhere, click Choose Folder and pick the folder that contains \"\(english)\"."
+        )
     }
 
     private func settingsCard<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

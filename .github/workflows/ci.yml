@@ -27,6 +27,7 @@ jobs:
       - run: node tools/verify-speed-stats.js
       - run: node tools/verify-codex-rate.js
       - run: node tools/verify-cat.js
+      - run: node tools/verify-wsl.js
 
   macos:
     name: macOS build
