@@ -10,7 +10,11 @@
 bash macos/build.sh
 ```
 
-生成的应用位于 `macos/build/Token 悬浮球.app`，架构与当前 Mac 一致。
+生成的应用位于 `macos/build/Token 悬浮球.app`，默认只包含当前 Mac 的架构。要生成同时支持 Apple 芯片和 Intel 的通用版：
+
+```sh
+ARCHS="arm64 x86_64" bash macos/build.sh
+```
 
 构建脚本会：
 

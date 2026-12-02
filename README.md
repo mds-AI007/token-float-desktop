@@ -9,7 +9,7 @@
 | 实现 | Electron | 原生 Swift / SwiftUI |
 | 数据来源 | ChatGPT（Codex）、Claude Code、Antigravity | Codex、Claude Code、Antigravity |
 | 显示位置 | 悬浮球 / 系统托盘 | 悬浮球 / 菜单栏 |
-| 系统要求 | Windows 10 / 11（x64） | macOS 13+（Apple 芯片） |
+| 系统要求 | Windows 10 / 11（x64） | macOS 13+（Apple 芯片和 Intel 通用） |
 | 源码 | [`windows/`](windows/) | [`macos/`](macos/) |
 
 ## 截图
@@ -43,7 +43,7 @@
 |---|---|
 | `token-float-<版本>-setup.exe` | Windows 安装包。不需要管理员权限，会创建开始菜单快捷方式和卸载入口。 |
 | `token-float-<版本>-portable.exe` | Windows 便携版。单文件，双击即可运行。 |
-| `token-float-<版本>-macos-arm64.zip` | macOS 版。解压后把「Token 悬浮球.app」拖进「应用程序」。 |
+| `token-float-<版本>-macos-universal.zip` | macOS 版，同时支持 Apple 芯片和 Intel。解压后把「Token 悬浮球.app」拖进「应用程序」。 |
 
 安装包**没有经过代码签名**：
 
@@ -76,7 +76,7 @@ Get-FileHash .\token-float-0.8.0-setup.exe -Algorithm SHA256
 ```
 
 ```sh
-shasum -a 256 token-float-0.8.0-macos-arm64.zip
+shasum -a 256 token-float-0.8.0-macos-universal.zip
 ```
 
 ## 隐私

@@ -49,18 +49,22 @@ jobs:
 
   macos:
     needs: check-version
-    runs-on: macos-latest
+    # Intel runners queue less than arm64 ones; the app is built for both
+    # architectures either way.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: bash macos/build.sh
+        env:
+          ARCHS: arm64 x86_64
       - name: Zip app
         run: |
           version="${GITHUB_REF_NAME#v}"
-          ditto -c -k --keepParent "macos/build/Token 悬浮球.app" "token-float-${version}-macos-arm64.zip"
+          ditto -c -k --keepParent "macos/build/Token 悬浮球.app" "token-float-${version}-macos-universal.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: token-float-*-macos-arm64.zip
+          path: token-float-*-macos-universal.zip
           if-no-files-found: error
 
   publish:
@@ -82,7 +86,7 @@ jobs:
           cat >> notes.md <<'EOF'
 
           ---
-          **Downloads / 下载**: `setup.exe` (Windows installer), `portable.exe` (Windows portable), `macos-arm64.zip` (macOS, Apple silicon).
+          **Downloads / 下载**: `setup.exe` (Windows installer), `portable.exe` (Windows portable), `macos-universal.zip` (macOS, Apple silicon and Intel).
           The builds are not code-signed; see the [README](https://github.com/${{ github.repository }}#readme) for how to open them. 安装包未签名，打开方法见 README。
           EOF
       - name: Checksums

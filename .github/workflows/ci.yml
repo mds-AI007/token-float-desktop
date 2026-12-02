@@ -31,7 +31,7 @@ jobs:
 
   macos:
     name: macOS build
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Antigravity protobuf decoder checks
@@ -39,3 +39,5 @@ jobs:
           swiftc macos/AntigravityProtobuf.swift macos/checks/antigravity-check/main.swift -o "$RUNNER_TEMP/antigravity-check"
           "$RUNNER_TEMP/antigravity-check"
       - run: bash macos/build.sh
+        env:
+          ARCHS: arm64 x86_64

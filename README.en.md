@@ -9,7 +9,7 @@ A desktop widget that shows the live **output speed (tokens/s)** and **token usa
 | Built with | Electron | Native Swift / SwiftUI |
 | Sources | ChatGPT (Codex), Claude Code, Antigravity | Codex, Claude Code, Antigravity |
 | Shows in | Floating ball / system tray | Floating ball / menu bar |
-| Requires | Windows 10 / 11 (x64) | macOS 13+ (Apple silicon) |
+| Requires | Windows 10 / 11 (x64) | macOS 13+ (universal: Apple silicon and Intel) |
 | Source | [`windows/`](windows/) | [`macos/`](macos/) |
 
 ## Screenshots
@@ -43,7 +43,7 @@ Get the latest version from [Releases](https://github.com/mds-AI007/token-float-
 |---|---|
 | `token-float-<version>-setup.exe` | Windows installer. No admin rights needed. |
 | `token-float-<version>-portable.exe` | Windows portable build, a single file. |
-| `token-float-<version>-macos-arm64.zip` | macOS app. Unzip and move "Token 悬浮球.app" to Applications. |
+| `token-float-<version>-macos-universal.zip` | macOS app for Apple silicon and Intel. Unzip and move "Token 悬浮球.app" to Applications. |
 
 The builds are **not code-signed**:
 
@@ -76,7 +76,7 @@ Get-FileHash .\token-float-0.8.0-setup.exe -Algorithm SHA256
 ```
 
 ```sh
-shasum -a 256 token-float-0.8.0-macos-arm64.zip
+shasum -a 256 token-float-0.8.0-macos-universal.zip
 ```
 
 ## Privacy

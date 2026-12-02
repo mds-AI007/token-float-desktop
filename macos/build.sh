@@ -6,7 +6,9 @@ output_dir="$work_dir/build"
 display_name="Token 悬浮球"
 bundle_id="io.github.mds-ai007.token-float"
 minimum_version="13.0"
-architecture="$(uname -m)"
+# Architectures to build, e.g. ARCHS="arm64 x86_64" for a universal app.
+# Defaults to the current Mac's architecture.
+read -r -a architectures <<< "${ARCHS:-$(uname -m)}"
 build_dir="$(mktemp -d "$work_dir/token-float-build.XXXXXXXX")"
 trap 'find "$build_dir" -depth -delete' EXIT
 
@@ -21,14 +23,27 @@ xcrun swiftc "$work_dir/GenerateIcon.swift" -o "$build_dir/generate-icon"
 "$build_dir/generate-icon" "$build_dir/TokenFloat.iconset"
 iconutil -c icns "$build_dir/TokenFloat.iconset" -o "$contents/Resources/TokenFloat.icns"
 
-xcrun swiftc -O -target "$architecture-apple-macosx$minimum_version" \
-    "$work_dir/main.swift" "$work_dir/TokenFloatUI.swift" "$work_dir/DetailSessionScroll.swift" \
-    "$work_dir/RunningCat.swift" "$work_dir/CodexMeter.swift" \
-    "$work_dir/DailyTokenUsage.swift" "$work_dir/ClaudeCodeMeter.swift" "$work_dir/ProviderModels.swift" \
-    "$work_dir/MeterSettings.swift" "$work_dir/MeterApplication.swift" "$work_dir/UsageHistory.swift" \
-    "$work_dir/GitHubUpdateChecker.swift" "$work_dir/LocalUsageLedger.swift" "$work_dir/CodexArchiveRecovery.swift" \
-    "$work_dir/Localization.swift" "$work_dir/AntigravityProtobuf.swift" "$work_dir/AntigravityMeter.swift" \
-    -lsqlite3 -o "$contents/MacOS/TokenFloat"
+sources=(
+    "$work_dir/main.swift" "$work_dir/TokenFloatUI.swift" "$work_dir/DetailSessionScroll.swift"
+    "$work_dir/RunningCat.swift" "$work_dir/CodexMeter.swift"
+    "$work_dir/DailyTokenUsage.swift" "$work_dir/ClaudeCodeMeter.swift" "$work_dir/ProviderModels.swift"
+    "$work_dir/MeterSettings.swift" "$work_dir/MeterApplication.swift" "$work_dir/UsageHistory.swift"
+    "$work_dir/GitHubUpdateChecker.swift" "$work_dir/LocalUsageLedger.swift" "$work_dir/CodexArchiveRecovery.swift"
+    "$work_dir/Localization.swift" "$work_dir/AntigravityProtobuf.swift" "$work_dir/AntigravityMeter.swift"
+)
+slices=()
+for architecture in "${architectures[@]}"; do
+    xcrun swiftc -O -target "$architecture-apple-macosx$minimum_version" \
+        "${sources[@]}" -lsqlite3 -o "$build_dir/TokenFloat-$architecture"
+    slices+=("$build_dir/TokenFloat-$architecture")
+done
+# One architecture: use it as is; several: merge into a universal binary.
+if [[ ${#slices[@]} -eq 1 ]]; then
+    mv "${slices[0]}" "$contents/MacOS/TokenFloat"
+else
+    lipo -create "${slices[@]}" -output "$contents/MacOS/TokenFloat"
+fi
+lipo -info "$contents/MacOS/TokenFloat"
 
 cat > "$contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

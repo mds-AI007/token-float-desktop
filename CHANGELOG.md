@@ -16,6 +16,7 @@
 
 ### 改进
 
+- macOS：发布通用版（Apple 芯片和 Intel），之前只支持 Apple 芯片。
 - Windows：Electron 升级到 45（原为 38，已不再收到安全更新）。
 - Windows：渲染进程开启沙箱；打包时关闭 `runAsNode` 等不需要的 Electron 功能，并校验 asar 完整性。
 - 发布流程：标签与版本号不一致时拒绝发布；Release 说明取自本文件。
