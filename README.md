@@ -12,6 +12,19 @@
 | 系统要求 | Windows 10 / 11（x64） | macOS 13+（Apple 芯片） |
 | 源码 | [`windows/`](windows/) | [`macos/`](macos/) |
 
+## 截图
+
+<p align="center">
+  <img src="docs/images/panel-zh-dark.png" alt="展开面板" width="300">
+  <img src="docs/images/history-zh-dark.png" alt="用量统计（深色）" width="480">
+</p>
+<p align="center">
+  <img src="docs/images/history-zh-light.png" alt="用量统计（浅色）" width="400">
+  <img src="docs/images/general-zh-dark.png" alt="设置：常规" width="400">
+</p>
+
+> 截图为 Windows 版，使用的是演示数据。macOS 版是原生界面，功能一致；macOS 截图待补充。界面同样支持英文，见 [English README](README.en.md)。
+
 ## 功能
 
 - **悬浮球**：始终置顶，显示所有来源的总输出速率；可选小猫动画，跑步速度随速率变化。
@@ -19,6 +32,7 @@
 - **Antigravity 统计**：读取本机会话数据库中的用量元数据，累计输入、输出、缓存读取和缓存写入 Token，速率按请求的输出量和耗时估算。两个版本都支持。
 - **用量统计**：Token 活动热力图（每日 / 每周 / 累计），可按来源筛选。
 - **本地账本**：历史用量保存在本机 SQLite 中，原日志删除后统计仍保留。
+- **浅色 / 深色 / 跟随系统**：「设置 → 常规 → 外观」中选择，悬浮球和设置窗口一起切换；选「跟随系统」时会随系统的自动明暗切换变化。
 - **中英双语**：「设置 → 常规 → 语言 / Language」中可选跟随系统、中文或 English，切换后立即生效。
 
 ## 下载

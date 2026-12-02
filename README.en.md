@@ -12,6 +12,19 @@ A desktop widget that shows the live **output speed (tokens/s)** and **token usa
 | Requires | Windows 10 / 11 (x64) | macOS 13+ (Apple silicon) |
 | Source | [`windows/`](windows/) | [`macos/`](macos/) |
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/panel-en-dark.png" alt="Expanded panel" width="300">
+  <img src="docs/images/history-en-dark.png" alt="Usage statistics (dark)" width="480">
+</p>
+<p align="center">
+  <img src="docs/images/history-en-light.png" alt="Usage statistics (light)" width="400">
+  <img src="docs/images/general-en-dark.png" alt="Settings: General" width="400">
+</p>
+
+> Screenshots show the Windows version with demo data. The macOS version has a native UI with the same features; macOS screenshots are still to be added. The UI also comes in Chinese, see the [Chinese README](README.md).
+
 ## Features
 
 - **Floating ball**: always on top and shows the combined output speed. An optional running cat speeds up with the rate.
@@ -19,6 +32,7 @@ A desktop widget that shows the live **output speed (tokens/s)** and **token usa
 - **Antigravity statistics**: reads the usage metadata from the local conversation databases and counts input, output, cache-read and cache-write tokens; speed is estimated from the output size and duration of each request. Both versions support it.
 - **Usage statistics**: a token activity heatmap (daily / weekly / cumulative) with a per-source filter.
 - **Local ledger**: usage history lives in a local SQLite database and survives deletion of the original logs.
+- **Light / dark / system theme**: choose in Settings → General → Appearance. The floating ball and the settings window switch together; "System" follows the OS, including its automatic light/dark switching.
 - **Bilingual**: choose System, 中文 or English in Settings → General → 语言 / Language. The change applies immediately.
 
 ## Download

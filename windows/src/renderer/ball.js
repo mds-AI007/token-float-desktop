@@ -31,7 +31,7 @@ let lang = 'zh';
 let appliedLang = null;
 
 function t(key, params) {
-  return window.api.t(lang, key, params);
+  return TokenFloatI18n.t(lang, key, params);
 }
 
 // Static labels in ball.html carry data-i18n / data-i18n-title keys.
@@ -47,12 +47,17 @@ function applyStaticText() {
   }
 }
 
+function formatTokens(tokens, style, language) {
+  const { DailyNumberStyle } = TokenFloatFormat;
+  return (DailyNumberStyle[style] ?? DailyNumberStyle.chinese).format(tokens, language);
+}
+
 function formatRateText(rate) {
-  return window.api.formatRate(rate);
+  return TokenFloatFormat.formatRate(rate);
 }
 
 function formatLatencyText(seconds) {
-  return window.api.formatLatency(seconds);
+  return TokenFloatFormat.formatLatency(seconds);
 }
 
 function activityText(meters) {
@@ -74,7 +79,7 @@ function dailyUsage(meters) {
   }
   if (incomplete && total === 0) return { text: t('ball.counting'), incomplete: true };
   return {
-    text: window.api.formatTokens(total, latest?.dailyNumberStyle ?? 'chinese', lang),
+    text: formatTokens(total, latest?.dailyNumberStyle ?? 'chinese', lang),
     incomplete,
   };
 }
@@ -165,7 +170,7 @@ function providerSection(meter, style) {
   const today = document.createElement('span');
   today.className = 'today';
   today.textContent = !meter.sourceAvailable && !meter.daily?.total ? t('ball.noDataToday') : meter.daily
-    ? t('ball.today', { value: window.api.formatTokens(meter.daily.total, style, lang) })
+    ? t('ball.today', { value: formatTokens(meter.daily.total, style, lang) })
     : t('ball.counting');
   header.append(dot, title, average, today);
   section.appendChild(header);

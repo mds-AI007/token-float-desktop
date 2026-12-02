@@ -1,9 +1,10 @@
 'use strict';
-// contextBridge API for both renderer windows.
+// contextBridge API for both renderer windows. It runs in a sandboxed
+// preload, so it may only require 'electron'; shared formatting and
+// translation code is loaded by the pages as ordinary scripts
+// (../shared/format.js and ../shared/i18n.js).
 
 const { contextBridge, ipcRenderer } = require('electron');
-const { formatRate, formatLatency, DailyNumberStyle, compactName } = require('../shared/util');
-const i18n = require('../shared/i18n');
 
 contextBridge.exposeInMainWorld('api', {
   ready: () => ipcRenderer.invoke('app:ready'),
@@ -30,10 +31,4 @@ contextBridge.exposeInMainWorld('api', {
   onStateChanged: (callback) =>
     ipcRenderer.on('settings:state-changed', () => callback()),
   onUsageChanged: (callback) => ipcRenderer.on('settings:usage-changed', () => callback()),
-  formatRate,
-  formatLatency,
-  compactName,
-  formatTokens: (tokens, style, lang) =>
-    (DailyNumberStyle[style] ?? DailyNumberStyle.chinese).format(tokens, lang),
-  t: (lang, key, params) => i18n.t(lang, key, params ?? null),
 });

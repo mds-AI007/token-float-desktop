@@ -9,7 +9,23 @@ permissions:
   contents: read
 
 jobs:
+  check-version:
+    name: Check version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches package.json, macos/build.sh and CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          windows=$(node -p "require('./windows/package.json').version")
+          macos=$(sed -n '/CFBundleShortVersionString/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' macos/build.sh)
+          echo "tag=$version windows=$windows macos=$macos"
+          [ "$version" = "$windows" ] || { echo "::error::windows/package.json version is $windows"; exit 1; }
+          [ "$version" = "$macos" ] || { echo "::error::macos/build.sh version is $macos"; exit 1; }
+          grep -q "^## $version\$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no '## $version' section"; exit 1; }
+
   windows:
+    needs: check-version
     runs-on: windows-latest
     defaults:
       run:
@@ -32,6 +48,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    needs: check-version
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,15 +69,29 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
+      - name: Release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 == v {found=1; next} /^## / && found {exit} found' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::empty release notes"; exit 1; }
+          cat >> notes.md <<'EOF'
+
+          ---
+          **Downloads / 下载**: `setup.exe` (Windows installer), `portable.exe` (Windows portable), `macos-arm64.zip` (macOS, Apple silicon).
+          The builds are not code-signed; see the [README](https://github.com/${{ github.repository }}#readme) for how to open them. 安装包未签名，打开方法见 README。
+          EOF
+      - name: Checksums
+        run: cd artifacts && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" artifacts/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Token Float $GITHUB_REF_NAME" \
-            --generate-notes
+            --title "Token Float Desktop $GITHUB_REF_NAME" \
+            --notes-file notes.md

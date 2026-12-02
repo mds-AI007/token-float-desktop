@@ -79,6 +79,7 @@ final class MeterPreferences: ObservableObject {
     @Published private(set) var placement: MeterPlacement
     @Published private(set) var dailyNumberStyle: DailyNumberStyle
     @Published private(set) var language: AppLanguage
+    @Published private(set) var theme: AppTheme
     @Published private(set) var enabled: Set<MeterProvider>
     @Published private(set) var overrides: [MeterProvider: URL]
     @Published private(set) var sourceStatus: [MeterProvider: String] = [:]
@@ -90,6 +91,7 @@ final class MeterPreferences: ObservableObject {
     var didChangeShowsCat: ((Bool) -> Void)?
     var didChangeDailyNumberStyle: ((DailyNumberStyle) -> Void)?
     var didChangeLanguage: (() -> Void)?
+    var didChangeTheme: ((AppTheme) -> Void)?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -98,6 +100,7 @@ final class MeterPreferences: ObservableObject {
         dailyNumberStyle = defaults.string(forKey: "dailyNumberStyle").flatMap(DailyNumberStyle.init(rawValue:)) ?? .exact
         let savedLanguage = defaults.string(forKey: Localization.defaultsKey).flatMap(AppLanguage.init(rawValue:)) ?? .system
         language = savedLanguage
+        theme = defaults.string(forKey: "theme").flatMap(AppTheme.init(rawValue:)) ?? .system
         Localization.isEnglish = savedLanguage.usesEnglish
         enabled = Set(MeterProvider.allCases.filter { defaults.object(forKey: "enabled.\($0.rawValue)") as? Bool ?? true })
         overrides = Dictionary(uniqueKeysWithValues: MeterProvider.allCases.compactMap { provider in
@@ -143,6 +146,13 @@ final class MeterPreferences: ObservableObject {
         Localization.isEnglish = value.usesEnglish
         language = value
         didChangeLanguage?()
+    }
+
+    func setTheme(_ value: AppTheme) {
+        guard theme != value else { return }
+        defaults.set(value.rawValue, forKey: "theme")
+        theme = value
+        didChangeTheme?(value)
     }
 
     func setEnabled(_ value: Bool, for provider: MeterProvider) {
@@ -332,6 +342,19 @@ struct MeterSettingsView: View {
                     .pickerStyle(.segmented)
                     .controlSize(.small)
                     .frame(width: 162)
+                }
+                Rectangle().fill(separator).frame(height: 1)
+                settingRow(tr("外观", "Appearance")) {
+                    Picker(tr("外观", "Appearance"), selection: Binding(
+                        get: { preferences.theme },
+                        set: { preferences.setTheme($0) }
+                    )) {
+                        ForEach(AppTheme.allCases) { Text($0.title).tag($0) }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .controlSize(.small)
+                    .frame(width: 220)
                 }
                 Rectangle().fill(separator).frame(height: 1)
                 settingRow("语言 / Language") {

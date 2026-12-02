@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 /// UI language choice stored in UserDefaults under "language".
@@ -35,6 +36,31 @@ private let antigravityPhrases: [String: String] = [
     "上次": "Last",
     "Antigravity 对话": "Antigravity conversation",
 ]
+
+/// Light / dark appearance choice stored in UserDefaults under "theme".
+/// "system" follows macOS, including its automatic light/dark switching.
+enum AppTheme: String, CaseIterable, Identifiable {
+    case system, light, dark
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .system: tr("跟随系统", "System")
+        case .light: tr("浅色", "Light")
+        case .dark: tr("深色", "Dark")
+        }
+    }
+
+    /// nil lets every window follow the system appearance.
+    var appearance: NSAppearance? {
+        switch self {
+        case .system: nil
+        case .light: NSAppearance(named: .aqua)
+        case .dark: NSAppearance(named: .darkAqua)
+        }
+    }
+}
 
 enum Localization {
     static let defaultsKey = "language"

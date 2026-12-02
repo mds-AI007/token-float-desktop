@@ -6,7 +6,7 @@
 src/
   main/        Electron 主进程：数据采集、账本、窗口、托盘、IPC
   renderer/    悬浮球（ball.*）和设置窗口（settings.*）页面，preload.js 是唯一的桥接层
-  shared/      主进程与命令行自检共用的工具函数
+  shared/      主进程、命令行自检和页面共用的模块。format.js、i18n.js 同时可作为 CommonJS 模块和普通 <script> 加载（页面在沙箱中运行，预加载脚本不能 require 本地文件）
   check.js     命令行自检（npm run check）
 tools/         图标生成和各类验证脚本
 assets/        图标与小猫动画素材
@@ -41,7 +41,9 @@ assets/        图标与小猫动画素材
 
 ## 安全约定
 
-- 两个窗口都开启 `contextIsolation`、关闭 `nodeIntegration`，渲染进程只能通过 `preload.js` 暴露的 `window.api` 与主进程通信。
+- 两个窗口都开启 `contextIsolation` 和 `sandbox`、关闭 `nodeIntegration`，渲染进程只能通过 `preload.js` 暴露的 `window.api` 与主进程通信。预加载脚本只能 `require('electron')`；需要共用的代码放进 `src/shared/` 的 UMD 模块，由页面用 `<script>` 加载。
+- 打包时通过 electron-builder 的 `electronFuses` 关闭 `runAsNode`、`NODE_OPTIONS` 环境变量和 `--inspect` 参数，只允许从 asar 加载应用并校验其完整性。
+- Electron 跟进最新稳定版：旧版本不再收到 Chromium 的安全修复。升级后请运行全部验证脚本，并实际打开悬浮球和设置窗口检查。
 - 窗口禁止跳转和打开新窗口（见 `windows.js` 的 `lockDownContents`），避免拖入的文件或链接拿到 `window.api`。
 - `settings:patch` 只接受白名单内的键和取值（见 `index.js` 的 `sanitizePatch`）；数据目录只能通过文件夹选择器设置。
 - `open-external` 只允许打开 `http(s)` 链接。
@@ -57,7 +59,11 @@ assets/        图标与小猫动画素材
 
 ## 发布流程
 
-1. 更新 `package.json` 中的 `version`。
-2. 运行 `npm run check` 和 `node tools/verify-windows.js` 等验证脚本。
-3. 运行 `npm run dist`，产物在 `dist/` 中（该目录已被 git 忽略）。
-4. 在 GitHub 创建 Release，上传 `token-float-<版本>-setup.exe` 和 `token-float-<版本>-portable.exe`。
+发布由 GitHub Actions 自动完成：
+
+1. 同时更新 `windows/package.json` 和 `macos/build.sh` 中的版本号，并在 `CHANGELOG.md` 中加上对应版本的小节。
+2. 提交并推送，确认 CI 通过。
+3. 打标签并推送：`git tag -a v<版本> -m "..." && git push origin v<版本>`。
+4. 发布流程会先检查标签与两处版本号一致，再构建 Windows 安装包、便携版和 macOS 压缩包，最后用 `CHANGELOG.md` 中该版本的内容创建 Release。
+
+本地打包 Windows 版：在 `windows/` 下运行 `npm run dist`，产物在 `dist/` 中（该目录已被 git 忽略）。

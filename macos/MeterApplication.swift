@@ -192,6 +192,10 @@ final class MeterApplication: NSObject, NSApplicationDelegate {
         preferences.didChangeDailyNumberStyle = { [weak self] style in
             self?.floating.setDailyNumberStyle(style)
         }
+        NSApp.appearance = preferences.theme.appearance
+        preferences.didChangeTheme = { theme in
+            NSApp.appearance = theme.appearance
+        }
         preferences.didChangeLanguage = { [weak self] in
             self?.applyLanguage()
         }

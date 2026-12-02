@@ -10,6 +10,7 @@ const DEFAULTS = {
   transparent: false,       // frameless transparent window (chromeless ball)
   dailyNumberStyle: 'chinese', // exact | chinese (compact)
   language: 'auto',         // auto | zh | en
+  theme: 'system',          // system | light | dark
   openAtLogin: null,        // auto-start choice; null until recorded (before 0.7.27)
   enabled: { codex: true, claude: true, antigravity: true },
   source: { codex: null, claude: null, antigravity: null }, // custom data-source home overrides

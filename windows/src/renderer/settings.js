@@ -28,11 +28,12 @@ function lang() {
 }
 
 function t(key, params) {
-  return window.api.t(lang(), key, params);
+  return TokenFloatI18n.t(lang(), key, params);
 }
 
 function formatTokens(tokens) {
-  return window.api.formatTokens(tokens, state.values.dailyNumberStyle, lang());
+  return (TokenFloatFormat.DailyNumberStyle[state.values.dailyNumberStyle]
+    ?? TokenFloatFormat.DailyNumberStyle.chinese).format(tokens, lang());
 }
 
 // Static labels in settings.html carry data-i18n keys.
@@ -74,6 +75,9 @@ function renderGeneral() {
     ['exact', t('general.numberStyle.exact')], ['chinese', t('general.numberStyle.chinese')],
   ], state.values.dailyNumberStyle, (value) => window.api.patchSettings({ dailyNumberStyle: value }),
   { detail: `${formatTokens(126543210)} token` }));
+  placementCard.appendChild(segmentRow(t('general.theme'), [
+    ['system', t('general.theme.system')], ['light', t('general.theme.light')], ['dark', t('general.theme.dark')],
+  ], state.values.theme ?? 'system', (value) => window.api.patchSettings({ theme: value })));
   placementCard.appendChild(segmentRow(t('general.language'), [
     ['auto', t('general.language.auto')], ['zh', '中文'], ['en', 'English'],
   ], state.values.language ?? 'auto', (value) => window.api.patchSettings({ language: value })));
@@ -541,5 +545,9 @@ window.api.onNavigate((page) => {
     selectPage(page);
   }
 });
+
+// The heatmap palette is picked in JS: redraw when the scheme flips (a manual
+// switch, or the system changing between light and dark).
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderPage());
 
 window.api.getState().then(setState);

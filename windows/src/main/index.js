@@ -5,7 +5,7 @@
 // No update check: the original app checks its own macOS releases, which say
 // nothing about this Windows port, and this port has no public release feed.
 
-const { app, ipcMain, dialog, shell, Menu } = require('electron');
+const { app, ipcMain, dialog, shell, Menu, nativeTheme } = require('electron');
 const path = require('path');
 const os = require('os');
 const { execFileSync } = require('child_process');
@@ -55,6 +55,13 @@ class MeterApplication {
     return status ? this.t(status.key, status.params) : '';
   }
 
+  // 'system' follows the OS light/dark setting (including its automatic
+  // day/night switching); 'light' and 'dark' force one scheme in every window.
+  applyTheme() {
+    const theme = this.settings.get('theme');
+    nativeTheme.themeSource = ['light', 'dark'].includes(theme) ? theme : 'system';
+  }
+
   // Push the current language to everything not redrawn by publish().
   applyLanguage() {
     this.windows.setLanguage(this.lang());
@@ -67,6 +74,7 @@ class MeterApplication {
   start() {
     // Before the tray reads the auto-start checkbox state.
     this.repairLoginItem();
+    this.applyTheme();
     this.windows.setLanguage(this.lang());
     this.windows.ensureFloating();
     this.applyPlacement();
@@ -488,6 +496,7 @@ class MeterApplication {
       const affectsSources = 'enabled' in patch || 'source' in patch;
       this.settings.patch(patch);
       if ('placement' in patch) this.applyPlacement();
+      if ('theme' in patch) this.applyTheme();
       if ('language' in patch) this.applyLanguage();
       else if (!('placement' in patch)) this.publish();
       if ('showsCat' in patch) this.windows.updateCollapsedSize(true);
@@ -534,6 +543,7 @@ const PATCH_RULES = {
   transparent: (value) => typeof value === 'boolean',
   dailyNumberStyle: (value) => ['exact', 'chinese'].includes(value),
   language: (value) => ['auto', ...i18n.LANGUAGES].includes(value),
+  theme: (value) => ['system', 'light', 'dark'].includes(value),
   enabled: (value) => value != null && typeof value === 'object'
     && Object.entries(value).every(([key, flag]) => PROVIDERS.includes(key) && typeof flag === 'boolean'),
 };

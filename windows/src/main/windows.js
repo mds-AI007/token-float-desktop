@@ -128,7 +128,7 @@ class FloatWindows {
         preload: path.join(__dirname, '..', 'renderer', 'preload.js'),
         contextIsolation: true,
         nodeIntegration: false,
-        sandbox: false, // preload requires local shared modules
+        sandbox: true, // the preload only requires 'electron'
         backgroundThrottling: false,
       },
     });
@@ -474,7 +474,7 @@ class FloatWindows {
           preload: path.join(__dirname, '..', 'renderer', 'preload.js'),
           contextIsolation: true,
           nodeIntegration: false,
-          sandbox: false, // preload requires local shared modules
+          sandbox: true, // the preload only requires 'electron'
         },
       });
       lockDownContents(this.settingsWindow.webContents);

@@ -35,7 +35,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "electron": "^38.8.6",
+    "electron": "^45.6.0",
     "electron-builder": "^26.18.0"
   },
   "build": {
@@ -72,6 +72,13 @@
       "shortcutName": "Token 悬浮球",
       "artifactName": "token-float-${version}-setup.exe"
     },
-    "publish": null
+    "publish": null,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
   }
 }
