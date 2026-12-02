@@ -16,7 +16,7 @@ jobs:
       run:
         working-directory: windows
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -33,7 +33,7 @@ jobs:
     name: macOS build
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Antigravity protobuf decoder checks
         run: |
           swiftc macos/AntigravityProtobuf.swift macos/checks/antigravity-check/main.swift -o "$RUNNER_TEMP/antigravity-check"
