@@ -2,6 +2,8 @@
 
 原生 Swift / SwiftUI 实现的 macOS 版本，基于 [sixiaohanle/token-float](https://github.com/sixiaohanle/token-float)。下载、功能和隐私说明见[仓库首页](../README.md)。
 
+> **测试版**：编译和自动检查已在 GitHub 的 Mac 机器上通过，但尚未在真实 Mac 上完整测试。
+
 ## 从源码构建
 
 需要 macOS 13 或更新版本，以及支持 Swift 5.9 或更新版本的 Xcode 命令行工具（`xcode-select --install`）。在仓库根目录运行：

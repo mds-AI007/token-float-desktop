@@ -4,13 +4,15 @@
 
 A desktop widget that shows the live **output speed (tokens/s)** and **token usage** of AI coding assistants. Available for **Windows** and **macOS**, with a **Chinese / English** UI.
 
-| | Windows | macOS |
+| | Windows | macOS (beta) |
 |---|---|---|
 | Built with | Electron | Native Swift / SwiftUI |
 | Sources | ChatGPT (Codex), Claude Code, Antigravity | Codex, Claude Code, Antigravity |
 | Shows in | Floating ball / system tray | Floating ball / menu bar |
 | Requires | Windows 10 / 11 (x64) | macOS 13+ (universal: Apple silicon and Intel) |
 | Source | [`windows/`](windows/) | [`macos/`](macos/) |
+
+> **The macOS version is a beta**: it builds and passes the automated checks on GitHub's Mac runners but has not been fully tested on a real Mac yet. Please [open an issue](https://github.com/mds-AI007/token-float-desktop/issues) if something goes wrong.
 
 ## Screenshots
 
@@ -43,7 +45,7 @@ Get the latest version from [Releases](https://github.com/mds-AI007/token-float-
 |---|---|
 | `token-float-<version>-setup.exe` | Windows installer. No admin rights needed. |
 | `token-float-<version>-portable.exe` | Windows portable build, a single file. |
-| `token-float-<version>-macos-universal.zip` | macOS app for Apple silicon and Intel. Unzip and move "Token 悬浮球.app" to Applications. |
+| `token-float-<version>-macos-universal.zip` | macOS app (beta) for Apple silicon and Intel. Unzip and move "Token 悬浮球.app" to Applications. |
 
 The builds are **not code-signed**:
 
